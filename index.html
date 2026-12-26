@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827"><meta name="description" content="FlowPilot - Gestion commerciale et automatisations pour petites entreprises">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css"><title>FlowPilot</title>
+</head>
+<body>
+<div class="app-shell">
+<header class="topbar"><a class="brand" href="#"><span class="brand-mark">F</span><span>FlowPilot<small>BUSINESS WORKSPACE</small></span></a><div class="top-actions"><span class="demo-pill">ESPACE LOCAL</span><button id="installBtn" class="btn ghost hidden">Installer</button><button id="menuBtn" class="icon-btn" aria-label="Menu">☰</button></div></header>
+<aside id="sidebar" class="sidebar">
+<div class="workspace"><span class="avatar">FP</span><span><b id="sideCompany">Mon entreprise</b><small>Compte de démonstration</small></span></div>
+<nav>
+<button class="nav active" data-page="overview">▦ <span>Vue d'ensemble</span></button>
+<button class="nav" data-page="leads">♙ <span>Prospects & clients</span></button>
+<button class="nav" data-page="tasks">☑ <span>Tâches & relances</span></button>
+<button class="nav" data-page="automation">⟳ <span>Automatisations</span></button>
+<button class="nav" data-page="assistant">✧ <span>Assistant IA</span></button>
+<button class="nav" data-page="reports">▤ <span>Rapports</span></button>
+<button class="nav" data-page="settings">⚙ <span>Paramètres</span></button>
+</nav>
+<div class="sidebar-foot"><span class="status-dot"></span> Données enregistrées sur cet appareil</div>
+</aside>
+<main id="main">
+<section class="page active" id="page-overview">
+<div class="page-heading"><div><p class="eyebrow">TABLEAU DE PILOTAGE</p><h1>Bonjour 👋</h1><p class="sub">Voici le résumé de votre activité commerciale.</p></div><button class="btn primary" data-action="new-lead">＋ Ajouter un prospect</button></div>
+<div class="metrics">
+<article class="metric-card"><span>Prospects</span><strong id="metricTotal">0</strong><small>Total enregistré</small></article>
+<article class="metric-card"><span>À traiter</span><strong id="metricNew">0</strong><small>Nouvelles demandes</small></article>
+<article class="metric-card"><span>En cours</span><strong id="metricProgress">0</strong><small>Suivis commerciaux</small></article>
+<article class="metric-card"><span>Convertis</span><strong id="metricWon">0</strong><small>Clients gagnés</small></article>
+</div>
+<div class="two-col">
+<article class="card"><div class="card-head"><div><h2>Derniers contacts</h2><p>Les dernières demandes ajoutées</p></div><button class="text-btn" data-page-go="leads">Tout voir →</button></div><div id="recentList" class="list"></div></article>
+<article class="card"><div class="card-head"><div><h2>À faire aujourd'hui</h2><p>Vos prochaines actions</p></div><button class="text-btn" data-page-go="tasks">Voir les tâches →</button></div><div id="todayList" class="list"></div></article>
+</div>
+<div class="notice"><b>Bienvenue dans FlowPilot.</b><span>Cette version est une application locale de démarrage : vos données restent sur cet appareil. Les e-mails, l'IA distante, les comptes multi-utilisateurs et les paiements ne sont pas encore connectés.</span></div>
+</section>
+<section class="page" id="page-leads">
+<div class="page-heading"><div><p class="eyebrow">RELATION CLIENT</p><h1>Prospects & clients</h1><p class="sub">Centralisez les demandes et suivez chaque opportunité.</p></div><button class="btn primary" data-action="new-lead">＋ Nouveau contact</button></div>
+<div class="toolbar"><input id="leadSearch" class="input" placeholder="Rechercher un nom, une société, un e-mail…"><select id="statusFilter" class="input"><option value="">Tous les statuts</option><option>Nouveau</option><option>À relancer</option><option>En cours</option><option>Converti</option><option>Perdu</option></select><button class="btn secondary" id="exportCsv">Exporter CSV</button></div>
+<div class="card table-card"><div class="table-wrap"><table><thead><tr><th>CONTACT</th><th>ENTREPRISE</th><th>DEMANDE</th><th>STATUT</th><th>PROCHAINE ACTION</th><th></th></tr></thead><tbody id="leadTable"></tbody></table></div><div id="noLeads" class="empty hidden">Aucun contact pour le moment. Ajoutez votre premier prospect.</div></div>
+</section>
+<section class="page" id="page-tasks">
+<div class="page-heading"><div><p class="eyebrow">ORGANISATION</p><h1>Tâches & relances</h1><p class="sub">Ne laissez plus une demande sans suivi.</p></div><button class="btn primary" data-action="new-task">＋ Ajouter une tâche</button></div>
+<div class="card"><div id="taskList" class="task-list"></div></div>
+</section>
+<section class="page" id="page-automation">
+<div class="page-heading"><div><p class="eyebrow">GAIN DE TEMPS</p><h1>Automatisations</h1><p class="sub">Configurez les scénarios utiles à votre activité.</p></div></div>
+<div class="automation-grid">
+<article class="card automation"><div class="auto-icon">✉</div><div><h3>Accusé de réception</h3><p>Préparer un message lorsqu'un nouveau prospect est ajouté.</p><span class="soft-label">Déclencheur : nouveau prospect</span></div><label class="switch"><input type="checkbox" data-auto="ack"><span></span></label></article>
+<article class="card automation"><div class="auto-icon">⏰</div><div><h3>Rappel de relance</h3><p>Créer une tâche de suivi pour les prospects à relancer.</p><span class="soft-label">Déclencheur : statut à relancer</span></div><label class="switch"><input type="checkbox" data-auto="reminder"><span></span></label></article>
+<article class="card automation"><div class="auto-icon">★</div><div><h3>Demande d'avis</h3><p>Préparer une demande d'avis après une prestation terminée.</p><span class="soft-label">Déclencheur : client converti</span></div><label class="switch"><input type="checkbox" data-auto="review"><span></span></label></article>
+<article class="card automation"><div class="auto-icon">🗂</div><div><h3>Résumé hebdomadaire</h3><p>Préparer un résumé des nouveaux contacts et tâches en retard.</p><span class="soft-label">Déclencheur : chaque semaine</span></div><label class="switch"><input type="checkbox" data-auto="weekly"><span></span></label></article>
+</div>
+<div class="notice warning"><b>Important :</b><span>Les interrupteurs mémorisent vos préférences mais ne déclenchent pas encore d'envoi réel. Une connexion serveur et des comptes externes seront nécessaires.</span></div>
+</section>
+<section class="page" id="page-assistant">
+<div class="page-heading"><div><p class="eyebrow">RÉDACTION ASSISTÉE</p><h1>Assistant commercial</h1><p class="sub">Préparez des réponses professionnelles à relire avant envoi.</p></div></div>
+<div class="card form-card"><label>Nom du contact<input id="aiName" class="input" placeholder="Ex. Mme Martin"></label><label>Type de message<select id="aiType" class="input"><option>Accusé de réception d'une demande</option><option>Réponse à une demande de devis</option><option>Relance commerciale</option><option>Confirmation de rendez-vous</option><option>Demande d'avis client</option></select></label><label>Contexte<textarea id="aiContext" class="input" rows="4" placeholder="Décrivez la demande, le service et les informations utiles…"></textarea></label><button class="btn primary" id="generateReply">✧ Générer un brouillon</button><div id="replyResult" class="reply-result hidden"><div class="card-head"><b>Brouillon à vérifier</b><button class="text-btn" id="copyReply">Copier</button></div><textarea id="replyText" class="input" rows="9"></textarea><small>Génération locale par modèle de texte simple. Aucun véritable service d'IA n'est connecté.</small></div></div>
+</section>
+<section class="page" id="page-reports">
+<div class="page-heading"><div><p class="eyebrow">PERFORMANCE</p><h1>Rapports</h1><p class="sub">Suivez l'évolution de votre pipeline commercial.</p></div></div>
+<div class="metrics"><article class="metric-card"><span>Taux de conversion</span><strong id="conversion">0%</strong><small>Convertis / total</small></article><article class="metric-card"><span>Valeur estimée</span><strong id="pipeline">0 €</strong><small>Opportunités ouvertes</small></article><article class="metric-card"><span>Tâches en retard</span><strong id="overdue">0</strong><small>À traiter</small></article><article class="metric-card"><span>Contacts perdus</span><strong id="lost">0</strong><small>Statut perdu</small></article></div>
+<div class="card"><h2>Répartition des prospects</h2><div id="statusBars" class="bars"></div></div>
+</section>
+<section class="page" id="page-settings">
+<div class="page-heading"><div><p class="eyebrow">PERSONNALISATION</p><h1>Paramètres</h1><p class="sub">Configurez votre espace de travail.</p></div></div>
+<div class="card form-card"><label>Nom de l'entreprise<input id="companyName" class="input" placeholder="Mon entreprise"></label><label>E-mail professionnel<input id="companyEmail" type="email" class="input" placeholder="contact@entreprise.fr"></label><label>Nom de l'expéditeur<input id="senderName" class="input" placeholder="L'équipe commerciale"></label><label>Devise<select id="currency" class="input"><option>EUR (€)</option><option>CAD ($)</option><option>USD ($)</option><option>GBP (£)</option></select></label><div class="form-actions"><button class="btn primary" id="saveSettings">Enregistrer</button><button class="btn secondary" id="resetDemo">Réinitialiser les données de démonstration</button></div></div>
+<div class="card form-card"><h2>Vos données</h2><p class="sub">Les informations sont stockées dans le navigateur de cet appareil. Exportez régulièrement vos contacts.</p><button class="btn secondary" id="backupData">Télécharger une sauvegarde JSON</button></div>
+<div class="notice warning"><b>Avant une commercialisation :</b><span>Il faudra mettre en place une authentification sécurisée, une base de données hébergée, des sauvegardes, les droits d'accès, les mentions légales, la politique de confidentialité et les contrats de sous-traitance RGPD adaptés.</span></div>
+</section>
+</main>
+</div>
+<div id="modal" class="modal hidden"><div class="modal-box"><div class="modal-head"><h2 id="modalTitle">Nouveau prospect</h2><button class="icon-btn" id="modalClose">✕</button></div><form id="leadForm"><label>Nom complet<input id="fName" class="input" required></label><label>Entreprise<input id="fCompany" class="input"></label><label>E-mail<input id="fEmail" class="input" type="email"></label><label>Téléphone<input id="fPhone" class="input"></label><label>Demande<textarea id="fRequest" class="input" rows="3"></textarea></label><label>Valeur estimée (€)<input id="fValue" class="input" type="number" min="0" step="0.01"></label><label>Statut<select id="fStatus" class="input"><option>Nouveau</option><option>À relancer</option><option>En cours</option><option>Converti</option><option>Perdu</option></select></label><label>Prochaine action<input id="fNext" class="input" type="date"></label><div class="form-actions"><button type="button" class="btn secondary" id="cancelModal">Annuler</button><button class="btn primary" type="submit">Enregistrer</button></div></form></div></div>
+<div id="toast" class="toast hidden"></div>
+<script src="app.js"></script><script>if("serviceWorker" in navigator && location.protocol!=="file:"){navigator.serviceWorker.register("./sw.js").catch(()=>{});}let deferredPrompt;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;const b=document.getElementById("installBtn");b.classList.remove("hidden");b.onclick=async()=>{deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;b.classList.add("hidden")}});</script>
+</body></html>
